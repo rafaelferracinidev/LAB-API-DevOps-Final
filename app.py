@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, jsonify
 from flask_swagger_ui import get_swaggerui_blueprint
 from flask_jwt_extended import JWTManager, create_access_token, jwt_required
@@ -5,7 +7,7 @@ from flask_jwt_extended import JWTManager, create_access_token, jwt_required
 app = Flask(__name__)
 
 # Configuração do JWT
-app.config['JWT_SECRET_KEY'] = 'your_secret_key'
+app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY', 'chave-de-desenvolvimento')
 jwt = JWTManager(app)
 
 ### Swagger UI ###
@@ -33,4 +35,4 @@ def protected():
     return jsonify(message="Protected route")
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=1313)
+    app.run(host='0.0.0.0', port=int(os.getenv('PORT', 1313)))
